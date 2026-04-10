@@ -70,12 +70,10 @@ const Header = ({ title, onMenuToggle }) => {
 
           {isDropdownOpen && (
             <div className="profile-dropdown">
-              <div className="dropdown-header">
-                <p className="user-email">{auth.user?.profile?.email || 'No Email'}</p>
-              </div>
-              <div className="dropdown-divider"></div>
-              <button className="dropdown-item logout" onClick={handleLogout}>
-                <LogOut size={16} />
+              <button className="dropdown-item" onClick={() => setIsDropdownOpen(false)}>
+                <span>View Profile</span>
+              </button>
+              <button className="dropdown-item logout-item" onClick={handleLogout} style={{ color: '#FF4D4F' }}>
                 <span>Logout</span>
               </button>
             </div>

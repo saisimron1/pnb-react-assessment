@@ -54,7 +54,7 @@ const LanguageUpdate = () => {
       {/* Main Form Card */}
       <div style={{ backgroundColor: 'white', padding: '32px', borderRadius: '4px', border: '1px solid #EAEAEA' }}>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '32px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
           
           {/* Row 1 - Left: VPA ID */}
           <div>

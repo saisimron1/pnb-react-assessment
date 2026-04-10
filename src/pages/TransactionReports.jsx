@@ -30,7 +30,7 @@ const TransactionReports = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const pollStatus = async (queryId, attempts = 0) => {
-    if (attempts > 20) {
+    if (attempts > 30) {
       setStatus('error');
       setErrorMsg('Report generation timed out. Please try again.');
       return;
@@ -39,7 +39,8 @@ const TransactionReports = () => {
       const res = await apiService.getReportStatus(queryId);
       const { status: s, data } = res.data || {};
       if (s === 'COMPLETED' || (data && Array.isArray(data))) {
-        setTransactions(data || []);
+        const finalData = data || [];
+        setTransactions(finalData);
         setCurrentPage(1);
         setStatus('done');
       } else if (s === 'FAILED') {
@@ -49,8 +50,8 @@ const TransactionReports = () => {
         setTimeout(() => pollStatus(queryId, attempts + 1), 3000);
       }
     } catch (err) {
-      setStatus('error');
-      setErrorMsg(err.message || 'Failed to fetch report status.');
+      console.error('[TransactionReports] Polling error:', err);
+      setTimeout(() => pollStatus(queryId, attempts + 1), 5000);
     }
   };
 
@@ -73,41 +74,54 @@ const TransactionReports = () => {
     try {
       let start = '';
       let end = '';
-      let mode = 'both';
+      let mode = 'both'; // Use 'both' to encourage immediate data return if possible
+
       if (modeToUse === 'today') {
         start = todayStr;
         end = todayStr;
       } else if (modeToUse === 'monthly') {
-        const m = new Date();
-        m.setMonth(m.getMonth() - 1);
-        start = formatDate(m);
-        end = todayStr;
-        mode = 'excel';
-      } else {
-        start = formatDate(new Date(startDate));
-        end = formatDate(new Date(endDate));
-        mode = 'excel';
+        const dateNow = new Date();
+        // Default to 3 months as requested for "Last Month" option
+        let monthsToSubtract = 3;
+        if (monthlyOption.includes('6')) monthsToSubtract = 6;
+        else if (monthlyOption.includes('12')) monthsToSubtract = 12;
+
+        const startOfRange = new Date(dateNow.getFullYear(), dateNow.getMonth() - monthsToSubtract, 1);
+        const endOfRange = new Date(dateNow.getFullYear(), dateNow.getMonth(), 0); // Last day of previous month
+        
+        start = formatDate(startOfRange);
+        end = formatDate(endOfRange);
+      } else if (modeToUse === 'custom') {
+        // Correct parsing for YYYY-MM-DD input
+        const [y, m, d] = startDate.split('-').map(Number);
+        const [ey, em, ed] = endDate.split('-').map(Number);
+        start = formatDate(new Date(y, m - 1, d));
+        end = formatDate(new Date(ey, em - 1, ed));
       }
+
+      console.log(`[TransactionReports] Fetching ${modeToUse} report:`, { start, end, mode });
 
       const res = await apiService.submitReportQuery({
         startDate: start,
         endDate: end,
-        vpa_id: selectedVpa.vpa_id,
+        vpa_id: selectedVpa.vpa_id.trim(),
         mode,
       });
 
-      const { queryId, data, status: s } = res.data || {};
+      const { query_id, queryId, data, status: s } = res.data || {};
+      const activeQueryId = query_id || queryId;
 
       if (data && Array.isArray(data)) {
         setTransactions(data);
         setCurrentPage(1);
         setStatus('done');
-      } else if (queryId) {
+      } else if (activeQueryId) {
         setStatus('polling');
-        setTimeout(() => pollStatus(queryId), 2000);
+        setTimeout(() => pollStatus(activeQueryId), 2000);
       } else {
         setStatus('error');
-        setErrorMsg(res.data?.message || 'Unexpected response from server.');
+        console.error('Server response:', res.data);
+        setErrorMsg(res.data?.message || `Unexpected server formatting: ${JSON.stringify(res.data)}`);
       }
     } catch (err) {
       setStatus('error');
@@ -122,12 +136,13 @@ const TransactionReports = () => {
     }
   }, [reportMode, selectedVpa]);
 
-  const handleDownload = () => {
-    // If no transactions, it will just download the headers. This prevents the button from looking 'broken'.
+  const handleDownload = (dataToDownload = transactions) => {
+    if (!dataToDownload || dataToDownload.length === 0) return;
+
     const headers = ['S. No.', 'Transaction ID', 'RRN Number', 'Amount', 'Date', 'Status'];
     const csvContent = [
       headers.join(','),
-      ...transactions.map((tx, i) => [
+      ...dataToDownload.map((tx, i) => [
         i + 1,
         tx.txn_id || tx.transaction_id || tx.id || '',
         tx.rrn || tx.rrn_number || '',
@@ -141,8 +156,9 @@ const TransactionReports = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `transactions_${todayStr.replace(/\//g, '')}.csv`;
+    link.download = `transactions_report_${new Date().getTime()}.csv`;
     link.click();
+    URL.revokeObjectURL(url);
   };
 
   // Filter transactions by search term
@@ -310,7 +326,7 @@ const TransactionReports = () => {
         {status === 'polling' && (
           <div style={{ padding: '64px', textAlign: 'center', color: '#666', fontSize: '14px' }}>
             <RefreshCw size={28} style={{ marginBottom: '16px', color: '#A01E35', animation: 'spin 1s linear infinite' }} />
-            <p>Generating Excel report... it will start downloading soon.</p>
+            <p>Fetching transaction data... please wait.</p>
           </div>
         )}
 

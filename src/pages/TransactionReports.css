@@ -1,0 +1,95 @@
+/* TransactionReports.css */
+.reports-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.reports-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.search-bar {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-light);
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 12px 12px 42px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: white;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--primary-maroon);
+  box-shadow: 0 0 0 4px rgba(161, 27, 53, 0.05);
+}
+
+.action-btns {
+  display: flex;
+  gap: 12px;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.filter-btn {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+}
+
+.filter-btn:hover {
+  background-color: var(--bg-color);
+  border-color: var(--primary-maroon);
+  color: var(--primary-maroon);
+}
+
+.download-btn {
+  background-color: var(--primary-maroon);
+  color: white;
+}
+
+.download-btn:hover {
+  background-color: #7e1428;
+  box-shadow: var(--shadow-sm);
+}
+
+.table-header-info {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+  .reports-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

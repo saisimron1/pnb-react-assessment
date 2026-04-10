@@ -1,0 +1,231 @@
+:root {
+  --primary-maroon: #A11B35;
+  --primary-gold: #FFCC00;
+  --bg-color: #F5F5F7;
+  --card-bg: #FFFFFF;
+  --text-dark: #333333;
+  --text-light: #777777;
+  --sidebar-width: 260px;
+  --header-height: 70px;
+  --border-color: #E2E2E2;
+  --transition: all 0.3s ease;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-dark);
+  background-color: var(--bg-color);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 24px;
+  transition: var(--transition);
+}
+
+
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Shared Auth Layout (Login & Password Change) */
+.login-wrapper {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.login-background-artwork {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+}
+
+.blurred-pnb-logo {
+  position: absolute;
+  left: -250px;
+  width: 900px;
+  height: 900px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  filter: blur(40px) opacity(0.35);
+  animation: subtleFloat 20s ease-in-out infinite alternate;
+}
+
+@keyframes subtleFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(20px, 20px) scale(1.05); }
+}
+
+.login-container-new {
+  background: white;
+  width: 100%;
+  max-width: 460px;
+  padding: 48px;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+  border: 1px solid #E2E8F0;
+  z-index: 10;
+  text-align: center;
+}
+
+.login-header-new {
+  margin-bottom: 40px;
+}
+
+.pnb-logo-square-full {
+  width: 140px;
+  height: 60px;
+  margin: 0 auto 16px;
+}
+
+.pnb-logo-square-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-title-new {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.login-form-new {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.form-group-new label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #718096;
+  margin-bottom: 8px;
+}
+
+.form-group-new input, 
+.input-group-new input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 4px;
+  border: 1px solid #E2E8F0;
+  font-size: 0.95rem;
+  color: #2D3748;
+  background-color: #FFFFFF;
+  transition: border-color 0.2s;
+}
+
+.form-group-new input::placeholder {
+  color: #CBD5E0;
+}
+
+.form-group-new input:focus {
+  outline: none;
+  border-color: #A11B35;
+}
+
+.login-btn-new {
+  background-color: #A11B35;
+  color: white;
+  padding: 14px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-btn-new:hover {
+  background-color: #83152a;
+}
+
+.page-footer-links {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  gap: 24px;
+  font-size: 0.8rem;
+  z-index: 20;
+}
+
+.page-footer-links a {
+  color: #718096;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.page-footer-links a:hover {
+  color: #2D3748;
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'%3E%3C/path%3E%3Ccircle cx='12' cy='12' r='3'%3E%3C/circle%3E%3C/svg%3E") no-repeat center center;
+  background-size: contain;
+  cursor: pointer;
+}

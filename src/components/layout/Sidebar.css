@@ -1,0 +1,137 @@
+/* Sidebar component styles */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: #fff;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.sidebar-brand {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--primary-maroon), #7e1428);
+  z-index: 100;
+}
+
+.sidebar-logo-container {
+  height: 80px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.brand-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.sidebar-logo-img {
+  height: 48px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  color: white;
+  line-height: 1.1;
+}
+
+.pnb-txt {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.merchant-txt {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #fbbf24;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 24px 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 32px;
+  color: #4b5563;
+  text-decoration: none;
+  border-radius: 0;
+  margin-bottom: 0;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.nav-link:hover {
+  background-color: #f3f4f6;
+  color: var(--primary-maroon);
+}
+
+.nav-link.active {
+  background-color: var(--primary-maroon);
+  color: white;
+}
+
+.nav-icon {
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-footer {
+  padding: 24px 16px;
+  border-top: 1px solid #eef2f6;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  color: var(--primary-maroon);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  font-size: 0.9375rem;
+}
+
+.logout-btn:hover {
+  background-color: #fff1f2;
+}
+
+.logout-btn span {
+  margin-left: 12px;
+}
+
+

@@ -1,0 +1,56 @@
+.summary-card-v2 {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 250px;
+  border: 1px solid #eef2f6;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.card-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Variant Colors matching screenshot */
+.summary-card-v2.transactions .card-icon-circle {
+  background-color: #ebf5ff;
+  color: #3b82f6;
+}
+
+.summary-card-v2.amount .card-icon-circle {
+  background-color: #fff1f2;
+  color: #f43f5e;
+}
+
+.card-content-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-title-v2 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.card-value-v2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0;
+}
+
+/* Individual card icon variations base on name if needed */
+.summary-card:nth-child(2) .icon-container { background-color: #f0fdf4; color: #16a34a; }
+.summary-card:nth-child(3) .icon-container { background-color: #eff6ff; color: #2563eb; }

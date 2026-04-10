@@ -1,0 +1,50 @@
+/* Login.css - Page specific styles */
+.form-options {
+  margin-top: -8px;
+}
+
+.form-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.checkbox-new {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #4A5568;
+  cursor: pointer;
+}
+
+.checkbox-new input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.forgot-link-new {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #A11B35;
+  text-decoration: none;
+}
+
+.forgot-link-new:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-container-new {
+    max-width: 100%;
+    height: 100vh;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: none;
+    box-shadow: none;
+  }
+}

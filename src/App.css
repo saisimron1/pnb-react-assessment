@@ -1,0 +1,96 @@
+/* Loading Screen */
+.loading-screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+  gap: 16px;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--primary-gold);
+  border-bottom-color: var(--primary-maroon);
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Screen */
+.error-screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 16px;
+}
+
+.error-screen h3 {
+  color: var(--primary-maroon);
+  font-size: 1.5rem;
+}
+
+.error-screen button {
+  background-color: var(--primary-maroon);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.error-screen button:hover {
+  background-color: #7e1428;
+}
+
+/* Auth Instructions */
+.auth-instruction {
+  background-color: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-gold);
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.auth-instruction p {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.credential-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.credential-note span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+}
+
+.credential-note code {
+  color: var(--primary-maroon);
+  background: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+}
